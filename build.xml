@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="homework-2-6" default="jar" basedir=".">
+    <property name="src.dir" value="src"/>
+    <property name="build.dir" value="build"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="main" value="APICall"/>
+
+    <!--Clean-->
+    <target name="clean">
+        <delete dir="build"/>
+        <delete dir="dist"/>
+    </target>
+
+    <!--Compile (build)-->
+    <target name="compile">
+        <mkdir dir="build"/>
+        <javac srcdir="src" destdir="build"/>
+    </target>
+
+    <!--Package-->
+    <target name="jar" depends="clean,compile">
+        <mkdir dir="dist"/>
+        <jar destfile="${dist.dir}/compressed-hw-2.jar" basedir="build">
+            <manifest>
+                <attribute name="Main-Class" value="${main}"/>
+            </manifest>
+        </jar>
+        <echo message="Jar file created successfully at ${dist.dir}/compressed-hw-2.jar"/>
+    </target>
+
+    <!--Deploy (Run)-->
+    <target name="deploy" depends="jar">
+        <echo message="Running the .jsr file"/>
+        <java jar="${dist.dir}/compressed-hw-2.jar" fork="true" dir="${basedir}"/>
+    </target>
+
+</project>
